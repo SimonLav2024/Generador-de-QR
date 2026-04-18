@@ -9,8 +9,9 @@ body {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 20px;
 }
 
@@ -447,8 +448,11 @@ select:focus {
     font-weight: 500;
 }
 
-/* Responsive */
 @media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
     .card {
         padding: 25px;
     }
@@ -471,4 +475,77 @@ select:focus {
     .qr-container {
         min-height: 200px;
     }
+
+    .footer {
+        padding: 20px 15px;
+    }
+    
+    .footer p:first-child {
+        gap: 10px;
+    }
+    
+    .footer a {
+        font-size: 12px;
+        padding: 2px 5px;
+    }
+}
+.footer {
+    width: 100%;
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+@keyframes slideUpFooter {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer p {
+    margin: 6px 0;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+}
+
+.footer p:first-child {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer a {
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.footer a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    text-decoration: underline;
+    transform: scale(1.05);
+}
+
+.footer p:last-child {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 8px;
+    font-weight: 300;
 }
