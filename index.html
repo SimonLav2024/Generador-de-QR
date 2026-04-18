@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Códigos QR</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Librería QR Code Styling - Avanzada con estilos personalizables -->
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.min.js"></script>
+    <!-- Librería jsPDF para generar PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🎨 Generador de Códigos QR Personalizado</h1>
+            
+            <!-- Sección de entrada de texto -->
+            <div class="input-section">
+                <label for="qrInput">Ingresa el texto o URL:</label>
+                <input 
+                    type="text" 
+                    id="qrInput" 
+                    placeholder="Ej: https://ejemplo.com o Tu texto aquí"
+                    autocomplete="off"
+                >
+            </div>
+
+            <!-- Opciones de personalización -->
+            <div class="customization-section">
+                <h2>Personalización</h2>
+                
+                <div class="options-grid">
+                    <!-- Color oscuro -->
+                    <div class="option-group">
+                        <label for="darkColor">Color oscuro:</label>
+                        <div class="color-input-wrapper">
+                            <input 
+                                type="color" 
+                                id="darkColor" 
+                                value="#000000"
+                            >
+                            <span id="darkColorText">#000000</span>
+                        </div>
+                    </div>
+
+                    <!-- Color claro -->
+                    <div class="option-group">
+                        <label for="lightColor">Color claro:</label>
+                        <div class="color-input-wrapper">
+                            <input 
+                                type="color" 
+                                id="lightColor" 
+                                value="#ffffff"
+                            >
+                            <span id="lightColorText">#ffffff</span>
+                        </div>
+                    </div>
+
+                    <!-- Forma del QR -->
+                    <div class="option-group">
+                        <label for="qrShape">Forma del módulo:</label>
+                        <select id="qrShape">
+                            <option value="square">Cuadrado</option>
+                            <option value="dots">Puntos</option>
+                            <option value="rounded">Redondeado</option>
+                            <option value="extra-rounded">Extra Redondeado</option>
+                            <option value="classy">Clásico</option>
+                            <option value="classy-rounded">Clásico Redondeado</option>
+                        </select>
+                    </div>
+
+                    <!-- Estilo de esquinas -->
+                    <div class="option-group">
+                        <label for="cornerStyle">Estilo de esquinas:</label>
+                        <select id="cornerStyle">
+                            <option value="square">Cuadradas</option>
+                            <option value="rounded">Redondeadas</option>
+                            <option value="extra-rounded">Extra Redondeadas</option>
+                        </select>
+                    </div>
+
+                    <!-- Marco -->
+                    <div class="option-group">
+                        <label for="borderWidth">Grosor del marco (px):</label>
+                        <input 
+                            type="number" 
+                            id="borderWidth" 
+                            min="0" 
+                            max="50" 
+                            value="10"
+                        >
+                    </div>
+
+                    <!-- Color del marco -->
+                    <div class="option-group">
+                        <label for="borderColor">Color del marco:</label>
+                        <div class="color-input-wrapper">
+                            <input 
+                                type="color" 
+                                id="borderColor" 
+                                value="#ffffff"
+                            >
+                            <span id="borderColorText">#ffffff</span>
+                        </div>
+                    </div>
+
+                    <!-- Separación del marco -->
+                    <div class="option-group">
+                        <label for="borderSeparation">Separación QR-Marco (px):</label>
+                        <input 
+                            type="number" 
+                            id="borderSeparation" 
+                            min="0" 
+                            max="50" 
+                            value="0"
+                        >
+                    </div>
+
+                    <!-- Radio de esquinas del marco -->
+                    <div class="option-group">
+                        <label for="borderRadius">Radio de esquinas (px):</label>
+                        <input 
+                            type="number" 
+                            id="borderRadius" 
+                            min="0" 
+                            max="50" 
+                            value="0"
+                        >
+                    </div>
+                </div>
+
+                <!-- Sección de logo -->
+                <div class="logo-section">
+                    <h3>Logo integrado en el QR (opcional)</h3>
+                    <div class="logo-input-group">
+                        <input 
+                            type="file" 
+                            id="logoUpload" 
+                            accept="image/*"
+                        >
+                        <small>Formato: PNG, JPG, GIF (máx. 1MB, imagen cuadrada con fondo transparente recomendada)</small>
+                        <div id="logoPreview" class="logo-preview"></div>
+                        <button id="clearLogoBtn" class="btn btn-small" style="display: none;">Eliminar logo</button>
+                    </div>
+
+                    <div class="logo-size-group">
+                        <label for="logoSize">Tamaño del logo (%):</label>
+                        <input 
+                            type="range" 
+                            id="logoSize" 
+                            min="5" 
+                            max="40" 
+                            value="20"
+                        >
+                        <span id="logoSizeValue">20%</span>
+                    </div>
+                </div>
+
+                <!-- Sección de texto decorativo -->
+                <div class="text-section">
+                    <h3>Texto debajo del QR (opcional)</h3>
+                    <div class="text-input-group">
+                        <input 
+                            type="text" 
+                            id="qrText" 
+                            placeholder="Ej: Escanea para más información"
+                            maxlength="40"
+                        >
+                        <small>Máximo 40 caracteres</small>
+                    </div>
+
+                    <div class="options-grid">
+                        <div class="option-group">
+                            <label for="textColor">Color del texto:</label>
+                            <div class="color-input-wrapper">
+                                <input 
+                                    type="color" 
+                                    id="textColor" 
+                                    value="#333333"
+                                >
+                                <span id="textColorText">#333333</span>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="textSize">Tamaño del texto (px):</label>
+                            <input 
+                                type="number" 
+                                id="textSize" 
+                                min="8" 
+                                max="32" 
+                                value="16"
+                            >
+                        </div>
+
+                        <div class="option-group">
+                            <label for="textFont">Estilo del texto:</label>
+                            <select id="textFont">
+                                <option value="Arial">Arial</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                                <option value="Courier New">Courier New</option>
+                                <option value="Verdana">Verdana</option>
+                                <option value="Comic Sans MS">Comic Sans MS</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="textBold">
+                                <input type="checkbox" id="textBold">
+                                Texto en negrita
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="text-spacing-group">
+                        <label for="textSpacing">Espacio entre QR y texto (px):</label>
+                        <input 
+                            type="number" 
+                            id="textSpacing" 
+                            min="5" 
+                            max="40" 
+                            value="15"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="button-section">
+                <button id="generateBtn" class="btn btn-generate">Generar QR</button>
+                <button id="downloadBtn" class="btn btn-download" disabled>Descargar QR</button>
+                <button id="clearBtn" class="btn btn-clear">Limpiar todo</button>
+            </div>
+
+            <!-- Selector de formato de descarga -->
+            <div class="download-format-section" style="display: none;" id="downloadFormatSection">
+                <label for="downloadFormat">Formato de descarga:</label>
+                <div class="format-buttons">
+                    <button class="btn btn-format btn-format-active" data-format="png">PNG</button>
+                    <button class="btn btn-format" data-format="jpg">JPG</button>
+                    <button class="btn btn-format" data-format="pdf">PDF</button>
+                </div>
+            </div>
+
+            <!-- Contenedor del QR -->
+            <div id="qrContainer" class="qr-container"></div>
+
+            <div class="info">
+                <p>💡 Personaliza tu código QR con colores, formas, marco y logo integrado</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
